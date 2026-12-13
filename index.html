@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enchilada Spices — Live 3D Experience</title>
+<meta name="theme-color" content="#08050c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#08050c;color:#fff8f5;font-family:"DM Sans",sans-serif;overflow-x:hidden}
+header{height:78px;position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid #ffffff20;background:#08050c55;backdrop-filter:blur(10px)}
+.brand{font:700 25px "Playfair Display";letter-spacing:.5px}.brand b{color:#e72b42}.brand small{display:block;font:600 9px "DM Sans";letter-spacing:5px;color:#d9cbdc}
+nav{display:flex;gap:28px}nav a{color:#eee2ef;text-decoration:none;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}nav a:hover{color:#ff4055}
+.cart{background:#211327;border:1px solid #81438a;color:#fff;border-radius:25px;padding:10px 17px}
+.hero{min-height:720px;height:100vh;max-height:900px;position:relative;overflow:hidden;display:flex;align-items:center;padding:100px 8% 55px;isolation:isolate}
+#three-stage{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block}
+.hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#08050cf5 0%,#08050cdd 29%,#08050c55 55%,transparent 78%),linear-gradient(0deg,#08050c 0%,transparent 28%,#08050c44 100%)}
+.copy{position:relative;z-index:2;max-width:570px;pointer-events:none}.eyebrow{color:#ff465b;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+h1{font:800 clamp(52px,6.4vw,90px)/.98 "Playfair Display";margin:20px 0;letter-spacing:-1.5px}h1 span{display:block;color:#e5243e}
+.copy p{max-width:430px;color:#e1d5e2;line-height:1.8;font-size:15px}
+.actions{display:flex;gap:13px;margin-top:28px;pointer-events:auto;flex-wrap:wrap}.btn{display:inline-block;text-decoration:none;text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:1px;padding:15px 25px;border-radius:5px}.primary{background:linear-gradient(110deg,#e41d35,#a51459);color:#fff;box-shadow:0 10px 30px #e01b3b55}.secondary{border:1px solid #ffffff77;color:#fff;background:#0b071080}
+.hint{margin-top:38px;color:#cbbdce;font-size:10px;letter-spacing:1.7px;text-transform:uppercase}.hint span{color:#dcb76e}
+.social{position:fixed;z-index:8;left:0;top:36%;display:grid;gap:14px;padding:15px 12px;background:#1a0c22dd;border:1px solid #783b80;border-left:0;border-radius:0 17px 17px 0}.social a{width:30px;height:30px;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:700;font-size:17px}.social a:hover{color:#ff5267}
+.whatsapp{position:fixed;right:22px;bottom:20px;z-index:8;background:#08b957;color:white;text-decoration:none;padding:13px 18px;border-radius:40px;font-size:12px;font-weight:700;box-shadow:0 8px 25px #00b34b55}
+.section{padding:75px 7%;background:radial-gradient(ellipse at 50% 0%,#3b164355,transparent 65%),#0b0710}.section h2{text-align:center;font:700 45px "Playfair Display";margin:10px 0 35px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1200px;margin:auto}.card{background:linear-gradient(145deg,#25142c,#100a15);border:1px solid #62436a;border-radius:15px;padding:20px;text-align:center}.card .emoji{font-size:58px;filter:drop-shadow(0 10px 10px #000);animation:bob 3s ease-in-out infinite}.card h3{font:600 21px "Playfair Display"}.card p{font-size:12px;color:#bfb2c4}.card button{border:0;border-radius:25px;background:#c71938;color:#fff;padding:10px 18px}
+footer{padding:28px 7%;border-top:1px solid #ffffff20;color:#a99eae;font-size:11px;display:flex;justify-content:space-between}
+@keyframes bob{50%{transform:translateY(-9px) rotate(4deg)}}
+@media(max-width:800px){nav{display:none}.hero{min-height:690px;padding:110px 7% 60px}.cards{grid-template-columns:repeat(2,1fr)}#three-stage{opacity:.85}.hero:after{background:linear-gradient(90deg,#08050cf0,#08050c99 70%,#08050c44),linear-gradient(0deg,#08050c,transparent 45%)}}
+@media(max-width:480px){header{height:68px;padding:0 5%}.brand{font-size:20px}.cart{font-size:11px;padding:8px 12px}.hero{min-height:680px;height:92vh;padding:100px 7% 45px}h1{font-size:52px}.copy p{font-size:14px}.social{display:none}.cards{gap:10px}.card{padding:12px}.section h2{font-size:35px}.whatsapp{right:12px;bottom:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand">ENCHILADA <b>SPICES</b><small>PURE · NATURAL · PREMIUM</small></div><nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About us</a></nav><button class="cart" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})">Explore spices</button></header>
+<section class="hero" id="home"><canvas id="three-stage"></canvas><div class="copy"><div class="eyebrow">Premium quality · naturally sourced</div><h1 id="headline">PURE SPICES<span>RICH AROMA</span></h1><p id="description">From the finest farms to your kitchen — discover pure, natural spices, rich in colour and full of irresistible aroma.</p><div class="actions"><a class="btn primary" href="#shop">Shop now&nbsp; →</a><a class="btn secondary" href="#about">Our story</a></div><div class="hint"><span>✦</span> Carefully selected &nbsp; <span>✦</span> Full of aroma &nbsp; <span>✦</span> Premium quality</div></div></section>
+<aside class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">◎</a><a href="https://wa.me/919895657390" aria-label="WhatsApp">◉</a><a href="#" aria-label="YouTube">▶</a></aside>
+<section class="section" id="shop"><div class="eyebrow" style="text-align:center">Our collection</div><h2>Premium Spices</h2><div class="cards"><article class="card"><div class="emoji">🌿</div><h3>Cardamom</h3><p>Sweet, fresh and aromatic · 100 g</p><b>₹850</b><p><button onclick="alert('Connect checkout to place a live order.')">Add to cart</button></p></article><article class="card"><div class="emoji">✳️</div><h3>Cloves</h3><p>Warm, rich and fragrant · 100 g</p><b>₹650</b><p><button onclick="alert('Connect checkout to place a live order.')">Add to cart</button></p></article><article class="card"><div class="emoji">⚫</div><h3>Black Pepper</h3><p>Bold heat and strong aroma · 100 g</p><b>₹550</b><p><button onclick="alert('Connect checkout to place a live order.')">Add to cart</button></p></article><article class="card"><div class="emoji">🪵</div><h3>Cinnamon</h3><p>Sweet, woody and warming · 100 g</p><b>₹600</b><p><button onclick="alert('Connect checkout to place a live order.')">Add to cart</button></p></article></div></section>
+<section class="section" id="about"><h2>From nature to your kitchen</h2><p style="max-width:680px;margin:auto;text-align:center;color:#c6b8c9;line-height:1.8">Enchilada Spices brings carefully selected spices to your kitchen. Discover authentic aroma, rich flavour and quality in every pack.</p></section>
+<footer><span>© 2026 Enchilada Spices</span><span>Pure spices · Rich aroma</span></footer>
+<a class="whatsapp" href="https://wa.me/919895657390?text=Hello%20Enchilada%20Spices%2C%20I%20would%20like%20to%20order." target="_blank" rel="noopener">◉ &nbsp; Chat on WhatsApp · +91 98956 57390</a>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const canvas=document.querySelector('#three-stage');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x120817,.035);
+const camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);camera.position.set(0,1.1,10);
+scene.add(new THREE.AmbientLight(0x9c78b5,1.15));
+const key=new THREE.PointLight(0xffc47c,100,30);key.position.set(2,5,6);scene.add(key);
+const redLight=new THREE.PointLight(0xff1749,80,20);redLight.position.set(-4,1,3);scene.add(redLight);
+const purpleLight=new THREE.PointLight(0xb32cff,100,20);purpleLight.position.set(4,2,-1);scene.add(purpleLight);
+const root=new THREE.Group();scene.add(root);root.position.set(2.0,-.75,0);
+// Bowl: lathe geometry gives a real 3D mortar silhouette.
+const bowlPts=[new THREE.Vector2(0,0),new THREE.Vector2(.65,.02),new THREE.Vector2(1.12,.18),new THREE.Vector2(1.38,.52),new THREE.Vector2(1.42,.85),new THREE.Vector2(1.30,.91),new THREE.Vector2(1.18,.60),new THREE.Vector2(.95,.34),new THREE.Vector2(0,.28)];
+const bowlGeo=new THREE.LatheGeometry(bowlPts,96);const stone=new THREE.MeshStandardMaterial({color:0x39343f,roughness:.28,metalness:.18});
+const bowl=new THREE.Mesh(bowlGeo,stone);bowl.scale.set(1,1,1);root.add(bowl);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(1.38,.07,18,100),new THREE.MeshStandardMaterial({color:0x817783,roughness:.25,metalness:.35}));rim.rotation.x=Math.PI/2;rim.position.y=.84;root.add(rim);
+const spiceGroup=new THREE.Group();spiceGroup.position.y=.8;root.add(spiceGroup);
+const green=new THREE.MeshStandardMaterial({color:0x87923c,roughness:.36});
+const greenLight=new THREE.MeshStandardMaterial({color:0xb3a54b,roughness:.3});
+const pepperMat=new THREE.MeshStandardMaterial({color:0x17131b,roughness:.48});
+const cloveMat=new THREE.MeshStandardMaterial({color:0x59301c,roughness:.45});
+const cinnamonMat=new THREE.MeshStandardMaterial({color:0x8e4822,roughness:.35});
+const chiliMat=new THREE.MeshStandardMaterial({color:0xc8142e,roughness:.28});
+function pod(mat,x,y,z,rot=0){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.SphereGeometry(.23,20,16),mat);body.scale.set(.62,1.45,.62);g.add(body);const seam=new THREE.Mesh(new THREE.TorusGeometry(.12,.012,6,24),new THREE.MeshStandardMaterial({color:0x51451f}));seam.position.y=.18;g.add(seam);g.position.set(x,y,z);g.rotation.set(.3,rot,.9);spiceGroup.add(g);return g}
+function pepper(x,y,z,s=1){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(.12*s,1),pepperMat);m.position.set(x,y,z);m.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);spiceGroup.add(m)}
+function clove(x,y,z,a){const g=new THREE.Group();const stem=new THREE.Mesh(new THREE.CylinderGeometry(.025,.045,.34,10),cloveMat);stem.position.y=-.12;g.add(stem);const head=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),cloveMat);head.position.y=.08;head.scale.set(1,.65,1);g.add(head);g.position.set(x,y,z);g.rotation.z=a;spiceGroup.add(g)}
+function stick(x,y,z,a){const g=new THREE.Group();for(let i=0;i<2;i++){const m=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,1.15,18,1,true),cinnamonMat);m.rotation.z=Math.PI/2.5; m.position.set(i*.16,i*.06,0);g.add(m);const inner=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,1.12,14),new THREE.MeshStandardMaterial({color:0x4b2117}));inner.rotation.z=Math.PI/2.5;inner.position.copy(m.position);g.add(inner)}g.position.set(x,y,z);g.rotation.set(.4,a,.5);root.add(g)}
+// A cluster of individually modelled pods, cloves, peppercorns and cinnamon rolls.
+for(let i=0;i<15;i++){let a=i*2.4,r=.25+Math.random()*.92;pod(i%3?green:greenLight,Math.cos(a)*r,.05+Math.random()*.28,Math.sin(a)*r,a)}
+for(let i=0;i<54;i++){let a=Math.random()*Math.PI*2,r=Math.random()*1.22;pepper(Math.cos(a)*r,.03+Math.random()*.32,Math.sin(a)*r,.65+Math.random()*.8)}
+for(let i=0;i<12;i++){let a=i*2.1,r=.35+Math.random()*.85;clove(Math.cos(a)*r,.08+Math.random()*.25,Math.sin(a)*r,a)}
+stick(-.45,.55,.65,-.5);stick(.52,.58,-.35,.6);stick(.8,.42,.25,-.8);
+// Curved red chilli meshes built from a tapered tube.
+function chilli(x,y,z,rotation){const pts=[];for(let i=0;i<=24;i++){let t=i/24;pts.push(new THREE.Vector3(Math.sin(t*Math.PI)*.25+t*.18,(t-.5)*1.45,Math.cos(t*Math.PI)*.1))}const curve=new THREE.CatmullRomCurve3(pts);const geo=new THREE.TubeGeometry(curve,32,.085,12,false);const mesh=new THREE.Mesh(geo,chiliMat);mesh.position.set(x,y,z);mesh.rotation.set(.2,rotation,.8);root.add(mesh);const stem=new THREE.Mesh(new THREE.CylinderGeometry(.018,.03,.19,8),green);stem.position.set(x,y+.72,z);root.add(stem)}
+chilli(-1.45,1.25,.4,-.5);chilli(1.45,1.55,-.4,.8);
+// Floating whole spices in a 3D orbit around the mortar.
+const floaters=[];for(let i=0;i<38;i++){const group=new THREE.Group();let obj;if(i%3===0){obj=new THREE.Mesh(new THREE.SphereGeometry(.12+Math.random()*.08,16,12),pepperMat)}else{obj=new THREE.Mesh(new THREE.SphereGeometry(.14,16,12),i%2?green:cloveMat);obj.scale.set(.7,1.35,.7)}group.add(obj);let angle=Math.random()*Math.PI*2;let radius=2.0+Math.random()*2.2;group.position.set(Math.cos(angle)*radius,(Math.random()-.2)*3,Math.sin(angle)*radius);group.userData={angle,radius,speed:.15+Math.random()*.28,baseY:group.position.y,phase:Math.random()*6};scene.add(group);floaters.push(group)}
+// Fine glowing particles.
+const particleGeo=new THREE.BufferGeometry(),particleCount=550,positions=new Float32Array(particleCount*3);for(let i=0;i<particleCount;i++){positions[i*3]=(Math.random()-.5)*12;positions[i*3+1]=(Math.random()-.5)*7;positions[i*3+2]=(Math.random()-.5)*7}
+particleGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const particles=new THREE.Points(particleGeo,new THREE.PointsMaterial({color:0xd66c9c,size:.025,transparent:true,opacity:.75}));scene.add(particles);
+let mouseX=0,mouseY=0,targetX=0,targetY=0;addEventListener('pointermove',e=>{mouseX=(e.clientX/innerWidth-.5);mouseY=(e.clientY/innerHeight-.5)});
+let clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();targetX+=(mouseX-targetX)*.025;targetY+=(mouseY-targetY)*.025;root.rotation.y=Math.sin(t*.22)*.12+targetX*.18;root.rotation.x=targetY*.08;root.position.y=-.75+Math.sin(t*.8)*.08;spiceGroup.rotation.y=t*.12;floaters.forEach((o,i)=>{o.userData.angle+=o.userData.speed*.002;o.position.x=Math.cos(o.userData.angle)*o.userData.radius+2;o.position.z=Math.sin(o.userData.angle)*o.userData.radius;o.position.y=o.userData.baseY+Math.sin(t*.8+o.userData.phase)*.22;o.rotation.x=t*.25+i;o.rotation.y=t*.35});particles.rotation.y=t*.015;camera.position.x+=(targetX*.5-camera.position.x)*.015;camera.position.y+=(1.1-targetY*.25-camera.position.y)*.015;camera.lookAt(.6,.2,0);renderer.render(scene,camera)}
+animate();
+function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);
+// Rotating hero messages, while the 3D scene remains continuously alive.
+const slides=[['PURE SPICES','RICH AROMA','From the finest farms to your kitchen — discover pure, natural spices, rich in colour and full of irresistible aroma.'],['A WORLD OF','BOLD FLAVOUR','Bring home the fragrance of hand-selected cardamom, cloves, pepper and cinnamon.'],['NATURE’S BEST','IN EVERY PINCH','Carefully chosen spices for everyday cooking, family recipes and unforgettable meals.']];
+let slide=0;setInterval(()=>{slide=(slide+1)%slides.length;const h=document.getElementById('headline'),p=document.getElementById('description');h.style.opacity=0;p.style.opacity=0;setTimeout(()=>{h.innerHTML=slides[slide][0]+'<span>'+slides[slide][1]+'</span>';p.textContent=slides[slide][2];h.style.opacity=1;p.style.opacity=1},450)},6500);
+</script>
+</body></html>
